@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Checkout | Devgad Ratna Orchards</title>
+  <meta name="description" content="Complete your Devgad Alphonso mango order with UPI, Card, NetBanking, or Cash on Delivery.">
+  <link rel="stylesheet" href="/assets/css/styles.css">
+</head>
+<body>
+  <div id="site-header"></div>
+  <main id="main-content" class="section">
+    <div class="container" style="max-width:760px;">
+      <h1 class="section-title">Checkout</h1>
+      <div id="checkout-area">
+        <form id="checkout-form" class="card"><div class="card-body">
+          <h2 class="card-title">Shipping Details</h2>
+          <div class="form-group"><label for="s-name">Full Name</label><input id="s-name" required></div>
+          <div class="form-group"><label for="s-phone">Phone / WhatsApp</label><input id="s-phone" type="tel" required></div>
+          <div class="form-group"><label for="s-email">Email</label><input id="s-email" type="email" required></div>
+          <div class="form-group"><label for="s-addr">Delivery Address</label><textarea id="s-addr" rows="2" required></textarea></div>
+          <div class="grid grid-2">
+            <div class="form-group"><label for="s-city">City</label><input id="s-city" required></div>
+            <div class="form-group"><label for="s-pin">PIN Code</label><input id="s-pin" required></div>
+          </div>
+          <div class="form-group">
+            <label for="s-pay">Payment Method</label>
+            <select id="s-pay">
+              <option value="UPI">UPI (GPay / PhonePe / Paytm)</option>
+              <option value="Card">Credit / Debit Card</option>
+              <option value="NetBanking">NetBanking</option>
+              <option value="COD">Cash on Delivery</option>
+            </select>
+          </div>
+          <button type="submit" class="btn btn-primary">Place Order</button>
+        </div></form>
+      </div>
+    </div>
+  </main>
+  <div id="site-footer"></div>
+  <script src="/assets/js/data.js"></script>
+  <script src="/assets/js/main.js"></script>
+  <script>
+    document.getElementById("checkout-form").addEventListener("submit", (e) => {
+      e.preventDefault();
+      const cart = window.getCart();
+      const total = cart.reduce((s, i) => s + i.price * i.qty, 0);
+      const orderId = "DRO-" + Math.floor(100000 + Math.random() * 900000);
+      const orders = JSON.parse(localStorage.getItem("devgad_orders") || "[]");
+      orders.unshift({ id: orderId, date: new Date().toLocaleDateString("en-IN"), total, status: "Confirmed", items: cart.length || 1 });
+      localStorage.setItem("devgad_orders", JSON.stringify(orders));
+      window.saveCart([]);
+      document.getElementById("checkout-area").innerHTML = `
+        <div class="card"><div class="card-body">
+          <span class="badge">Order Confirmed</span>
+          <h2 class="card-title" style="margin-top:0.5rem;">Thank you! Order #${orderId}</h2>
+          <p>We have received your order and will dispatch your fresh Devgad Alphonso box shortly.</p>
+          <a href="/my-account/" class="btn btn-primary">View My Orders</a>
+        </div></div>
+      `;
+    });
+  </script>
+</body>
+</html>

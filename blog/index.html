@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Blog | Devgad Ratna Orchards</title>
+  <meta name="description" content="Stories, ripening guides, and Konkan recipes from Devgad Ratna Orchards.">
+  <link rel="stylesheet" href="/assets/css/styles.css">
+</head>
+<body>
+  <div id="site-header"></div>
+  <main id="main-content" class="section">
+    <div class="container">
+      <h1 class="section-title">Orchard Journal &amp; Guides</h1>
+      <p class="section-sub">Tips on identifying genuine Devgad Alphonso mangoes, natural ripening, and Konkan recipes.</p>
+      <div class="grid grid-3" id="blog-grid"></div>
+      <div style="text-align:center;margin-top:2rem;">
+        <button type="button" class="btn btn-outline" id="load-more-btn" style="display:none;">Load More</button>
+      </div>
+    </div>
+  </main>
+  <div id="site-footer"></div>
+  <script src="/assets/js/data.js"></script>
+  <script src="/assets/js/main.js"></script>
+  <script>
+    (function () {
+      const posts = window.SITE_DATA.blogs;
+      const grid = document.getElementById("blog-grid");
+      const btn = document.getElementById("load-more-btn");
+      let visible = 6;
+
+      function render() {
+        grid.innerHTML = posts.slice(0, visible).map((b) => `
+          <article class="card">
+            <img src="${b.image}" alt="${b.title}" loading="lazy" width="400" height="300">
+            <div class="card-body">
+              <div class="card-meta">${b.date} &middot; ${b.author}</div>
+              <h2 class="card-title"><a href="/blog/article/?slug=${b.slug}">${b.title}</a></h2>
+              <p style="font-size:0.9rem;color:var(--muted);margin:0;">${b.excerpt}</p>
+              <a href="/blog/article/?slug=${b.slug}" class="btn btn-outline btn-sm" style="margin-top:auto;">Read More</a>
+            </div>
+          </article>
+        `).join("");
+        btn.style.display = visible < posts.length ? "inline-flex" : "none";
+      }
+      btn.addEventListener("click", () => { visible += 6; render(); });
+      render();
+    })();
+  </script>
+</body>
+</html>

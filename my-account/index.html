@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>My Account | Devgad Ratna Orchards</title>
+  <meta name="description" content="View your order history and manage your Devgad Ratna Orchards account.">
+  <link rel="stylesheet" href="/assets/css/styles.css">
+</head>
+<body>
+  <div id="site-header"></div>
+  <main id="main-content" class="section">
+    <div class="container">
+      <h1 class="section-title">My Account</h1>
+      <p class="section-sub">Track your recent Devgad Alphonso mango orders.</p>
+      <div class="table-wrap" id="orders-wrap"></div>
+    </div>
+  </main>
+  <div id="site-footer"></div>
+  <script src="/assets/js/data.js"></script>
+  <script src="/assets/js/main.js"></script>
+  <script>
+    const orders = JSON.parse(localStorage.getItem("devgad_orders") || "[]");
+    const wrap = document.getElementById("orders-wrap");
+    if (!orders.length) {
+      wrap.innerHTML = `<p>No orders yet. <a href="/our-products/" style="color:var(--primary-dark);font-weight:600;">Browse our mangoes</a>.</p>`;
+    } else {
+      wrap.innerHTML = `
+        <table>
+          <thead><tr><th>Order ID</th><th>Date</th><th>Total</th><th>Status</th></tr></thead>
+          <tbody>
+            ${orders.map((o) => `<tr><td><strong>${o.id}</strong></td><td>${o.date}</td><td>₹${o.total.toLocaleString("en-IN")}</td><td><span class="badge">${o.status}</span></td></tr>`).join("")}
+          </tbody>
+        </table>
+      `;
+    }
+  </script>
+</body>
+</html>

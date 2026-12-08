@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Our Products | Devgad Ratna Orchards</title>
+  <meta name="description" content="Shop GI-tagged Devgad Alphonso mangoes, pure Alphonso mango pulp, Konkan raw mango pickle, and royal gift boxes.">
+  <link rel="stylesheet" href="/assets/css/styles.css">
+</head>
+<body>
+  <div id="site-header"></div>
+  <main id="main-content" class="section">
+    <div class="container">
+      <h1 class="section-title">Our Products</h1>
+      <p class="section-sub">Filter by category or price to find the perfect Devgad Alphonso box.</p>
+
+      <div style="display:flex;flex-wrap:wrap;gap:1rem;margin-bottom:2rem;align-items:center;">
+        <select id="cat-filter" aria-label="Filter by category" style="width:auto;min-width:200px;">
+          <option value="All">All Categories</option>
+          <option value="Fresh Mangoes">Fresh Mangoes</option>
+          <option value="Mango Pulp & Preserves">Mango Pulp &amp; Preserves</option>
+          <option value="Gift Boxes">Gift Boxes</option>
+        </select>
+        <select id="price-filter" aria-label="Filter by price" style="width:auto;min-width:200px;">
+          <option value="all">All Prices</option>
+          <option value="under1000">Under ₹1,000</option>
+          <option value="1000to1500">₹1,000 – ₹1,500</option>
+          <option value="above1500">Above ₹1,500</option>
+        </select>
+      </div>
+
+      <div class="grid grid-3" id="products-grid" style="margin-bottom:3rem;"></div>
+
+      <h2>Product Catalog Summary</h2>
+      <div class="table-wrap" style="margin-top:1rem;">
+        <table>
+          <thead>
+            <tr><th>Name</th><th>Size / Weight</th><th>Price</th><th>Sale Price</th><th>Category</th><th>Action</th><th>Stock</th></tr>
+          </thead>
+          <tbody id="products-table-body"></tbody>
+        </table>
+      </div>
+    </div>
+  </main>
+  <div id="site-footer"></div>
+  <script src="/assets/js/data.js"></script>
+  <script src="/assets/js/main.js"></script>
+  <script>
+    (function () {
+      const D = window.SITE_DATA;
+      const grid = document.getElementById("products-grid");
+      const tbody = document.getElementById("products-table-body");
+      const catSel = document.getElementById("cat-filter");
+      const priceSel = document.getElementById("price-filter");
+
+      function render() {
+        const cat = catSel.value;
+        const pr = priceSel.value;
+        const filtered = D.products.filter((p) => {
+          if (cat !== "All" && p.category !== cat) return false;
+          const eff = p.salePrice || p.price;
+          if (pr === "under1000" && eff >= 1000) return false;
+          if (pr === "1000to1500" && (eff < 1000 || eff > 1500)) return false;
+          if (pr === "above1500" && eff <= 1500) return false;
+          return true;
+        });
+
+        grid.innerHTML = filtered.map((p) => `
+          <article class="card">
+            <img src="${p.image}" alt="${p.name}" loading="lazy" width="400" height="300">
+            <div class="card-body">
+              <span class="badge">${p.category}</span>
+              <h2 class="card-title"><a href="/our-products/detail/?slug=${p.slug}">${p.name}</a></h2>
+              <div class="card-meta">${p.size}</div>
+              <div class="price-row">
+                <span class="price-now">${D.brand.currency}${(p.salePrice || p.price).toLocaleString("en-IN")}</span>
+                ${p.salePrice ? `<span class="price-old">${D.brand.currency}${p.price.toLocaleString("en-IN")}</span>` : ""}
+              </div>
+              ${p.type === "variants"
+                ? `<a href="/our-products/detail/?slug=${p.slug}" class="btn btn-outline btn-sm">View More</a>`
+                : `<button type="button" class="btn btn-primary btn-sm" onclick="addToCart('${p.id}')">Add to cart</button>`}
+            </div>
+          </article>
+        `).join("");
+
+        tbody.innerHTML = filtered.map((p) => `
+          <tr>
+            <td><a href="/our-products/detail/?slug=${p.slug}" style="font-weight:600;color:var(--primary-dark);">${p.name}</a></td>
+            <td>${p.size}</td>
+            <td>${D.brand.currency}${p.price.toLocaleString("en-IN")}</td>
+            <td>${p.salePrice ? D.brand.currency + p.salePrice.toLocaleString("en-IN") : "—"}</td>
+            <td>${p.category}</td>
+            <td>${p.type === "variants" ? "View More" : "Add to cart"}</td>
+            <td>${p.inStock ? "In stock" : "Out of stock"}</td>
+          </tr>
+        `).join("");
+      }
+
+      catSel.addEventListener("change", render);
+      priceSel.addEventListener("change", render);
+      render();
+    })();
+  </script>
+</body>
+</html>

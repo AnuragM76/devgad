@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Shopping Cart | Devgad Ratna Orchards</title>
+  <meta name="description" content="Review your Devgad Alphonso mango order and proceed to checkout.">
+  <link rel="stylesheet" href="/assets/css/styles.css">
+</head>
+<body>
+  <div id="site-header"></div>
+  <main id="main-content" class="section">
+    <div class="container">
+      <h1 class="section-title">Your Cart</h1>
+      <div id="cart-content"></div>
+    </div>
+  </main>
+  <div id="site-footer"></div>
+  <script src="/assets/js/data.js"></script>
+  <script src="/assets/js/main.js"></script>
+  <script>
+    function renderCart() {
+      const cart = window.getCart();
+      const el = document.getElementById("cart-content");
+      if (!cart.length) {
+        el.innerHTML = `<p>Your cart is empty.</p><a href="/our-products/" class="btn btn-primary">Shop Mangoes</a>`;
+        return;
+      }
+      const subtotal = cart.reduce((s, i) => s + i.price * i.qty, 0);
+      const shipping = subtotal >= 2000 ? 0 : 120;
+      const total = subtotal + shipping;
+      el.innerHTML = `
+        <div class="table-wrap" style="margin-bottom:1.5rem;">
+          <table>
+            <thead><tr><th>Product</th><th>Pack</th><th>Price</th><th>Qty</th><th>Total</th><th></th></tr></thead>
+            <tbody>
+              ${cart.map((item, idx) => `
+                <tr>
+                  <td><strong>${item.name}</strong></td>
+                  <td>${item.variant}</td>
+                  <td>₹${item.price.toLocaleString("en-IN")}</td>
+                  <td>
+                    <button type="button" class="btn btn-outline btn-sm" onclick="chgQty(${idx}, -1)">-</button>
+                    <span style="margin:0 0.5rem;font-weight:600;">${item.qty}</span>
+                    <button type="button" class="btn btn-outline btn-sm" onclick="chgQty(${idx}, 1)">+</button>
+                  </td>
+                  <td>₹${(item.price * item.qty).toLocaleString("en-IN")}</td>
+                  <td><button type="button" class="btn btn-outline btn-sm" onclick="rmItem(${idx})">Remove</button></td>
+                </tr>
+              `).join("")}
+            </tbody>
+          </table>
+        </div>
+        <div class="card" style="max-width:380px;margin-left:auto;"><div class="card-body">
+          <div style="display:flex;justify-content:space-between;"><span>Subtotal</span><strong>₹${subtotal.toLocaleString("en-IN")}</strong></div>
+          <div style="display:flex;justify-content:space-between;"><span>Shipping</span><strong>${shipping === 0 ? "Free" : "₹" + shipping}</strong></div>
+          <hr style="border:0;border-top:1px solid var(--border);width:100%;">
+          <div style="display:flex;justify-content:space-between;font-size:1.15rem;"><span>Total</span><strong>₹${total.toLocaleString("en-IN")}</strong></div>
+          <a href="/checkout/" class="btn btn-primary" style="margin-top:0.75rem;">Proceed to Checkout</a>
+        </div></div>
+      `;
+    }
+    window.chgQty = (idx, d) => {
+      const c = window.getCart();
+      c[idx].qty += d;
+      if (c[idx].qty <= 0) c.splice(idx, 1);
+      window.saveCart(c);
+      renderCart();
+    };
+    window.rmItem = (idx) => {
+      const c = window.getCart();
+      c.splice(idx, 1);
+      window.saveCart(c);
+      renderCart();
+    };
+    document.addEventListener("DOMContentLoaded", renderCart);
+  </script>
+</body>
+</html>

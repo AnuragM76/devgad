@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300" width="400" height="300">
+  <rect width="400" height="300" fill="#ECFDF5" rx="16"/>
+  <circle cx="200" cy="135" r="76" fill="#D97706" opacity="0.18"/>
+  <path d="M205 65 C245 65, 270 105, 255 150 C242 190, 195 215, 165 195 C140 178, 145 130, 168 95 C180 77, 190 65, 205 65 Z" fill="#D97706"/>
+  <path d="M205 65 C215 48, 232 45, 240 52 C228 60, 218 65, 205 65 Z" fill="#15803D"/>
+  <ellipse cx="185" cy="112" rx="14" ry="26" transform="rotate(-20 185 112)" fill="#FFFBEB" opacity="0.35"/>
+  <text x="200" y="245" font-family="system-ui, sans-serif" font-size="20" font-weight="700" fill="#1C1917" text-anchor="middle">Standard Grade A3</text>
+  <text x="200" y="270" font-family="system-ui, sans-serif" font-size="14" font-weight="500" fill="#15803D" text-anchor="middle">185g-220g</text>
+</svg>

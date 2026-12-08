@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Contact Us | Devgad Ratna Orchards</title>
+  <meta name="description" content="Contact Devgad Ratna Orchards in Navi Mumbai or Jamsande, Devgad. Call, WhatsApp, or send us a message.">
+  <link rel="stylesheet" href="/assets/css/styles.css">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "LocalBusiness",
+    "name": "Devgad Ratna Orchards",
+    "telephone": "+91-98204-51234",
+    "email": "hello@devgadratna.in",
+    "address": {
+      "@type": "PostalAddress",
+      "streetAddress": "Shop 4, Konkan Bhavan Arcade, Sector 11, CBD Belapur",
+      "addressLocality": "Navi Mumbai",
+      "addressRegion": "Maharashtra",
+      "postalCode": "400614",
+      "addressCountry": "IN"
+    }
+  }
+  </script>
+</head>
+<body>
+  <div id="site-header"></div>
+  <main id="main-content" class="section">
+    <div class="container">
+      <h1 class="section-title">Contact Us</h1>
+      <p class="section-sub">Have a question about your order, bulk gifting, or orchard visits? Reach out to us.</p>
+
+      <div class="grid grid-2" style="margin:2rem 0;">
+        <div class="card"><div class="card-body">
+          <h2 class="card-title">Contact Details</h2>
+          <p><strong>Address:</strong> Shop 4, Konkan Bhavan Arcade, Sector 11, CBD Belapur, Navi Mumbai, Maharashtra 400614</p>
+          <p><strong>Phone:</strong> <a href="tel:+919820451234" style="color:var(--primary-dark);font-weight:600;">+91 98204 51234</a></p>
+          <p><strong>Email:</strong> <a href="mailto:hello@devgadratna.in" style="color:var(--primary-dark);font-weight:600;">hello@devgadratna.in</a></p>
+          <p><strong>Hours:</strong> Mon–Sat: 9:00 AM – 7:30 PM IST</p>
+        </div></div>
+
+        <div class="card"><div class="card-body">
+          <h2 class="card-title">Send Us a Message</h2>
+          <form id="contact-form">
+            <div class="form-group"><label for="c-name">Name</label><input id="c-name" type="text" required></div>
+            <div class="form-group"><label for="c-email">Email</label><input id="c-email" type="email" required></div>
+            <div class="form-group"><label for="c-phone">Phone</label><input id="c-phone" type="tel" required></div>
+            <div class="form-group">
+              <label for="c-msg">Message <span id="char-count" style="font-weight:400;color:var(--muted);">(0/180)</span></label>
+              <textarea id="c-msg" rows="3" maxlength="180" required></textarea>
+            </div>
+            <button type="submit" class="btn btn-primary">Send Message</button>
+            <p id="contact-status" style="margin-top:0.75rem;color:var(--accent);font-weight:600;"></p>
+          </form>
+        </div></div>
+      </div>
+
+      <h2 style="margin-top:2.5rem;">Find Us</h2>
+      <iframe title="Devgad Ratna Orchards Map" src="https://maps.google.com/maps?q=CBD+Belapur+Navi+Mumbai&t=&z=10&ie=UTF8&iwloc=&output=embed" width="100%" height="320" style="border:0;border-radius:12px;margin:1rem 0 2.5rem;" loading="lazy"></iframe>
+
+      <h2>Our Orchards &amp; Branches</h2>
+      <div class="grid grid-2" style="margin-top:1rem;">
+        <div class="card">
+          <img src="/assets/images/mango-king.svg" alt="Jamsande Devgad Orchard" loading="lazy">
+          <div class="card-body">
+            <h3 class="card-title">Main Orchard &amp; Packing House</h3>
+            <p class="card-meta">Survey No. 48, Jamsande, Taluka Devgad, Dist. Sindhudurg, Maharashtra 416613</p>
+          </div>
+        </div>
+        <div class="card">
+          <img src="/assets/images/mango-premium.svg" alt="Pune Dispatch Hub" loading="lazy">
+          <div class="card-body">
+            <h3 class="card-title">Pune Dispatch Hub</h3>
+            <p class="card-meta">Plot 12, Market Yard, Gultekdi, Pune, Maharashtra 411037</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+  <div id="site-footer"></div>
+  <script src="/assets/js/data.js"></script>
+  <script src="/assets/js/main.js"></script>
+  <script>
+    const msg = document.getElementById("c-msg");
+    const count = document.getElementById("char-count");
+    msg.addEventListener("input", () => {
+      count.textContent = `(${msg.value.length}/180)`;
+    });
+    document.getElementById("contact-form").addEventListener("submit", (e) => {
+      e.preventDefault();
+      document.getElementById("contact-status").textContent = "Thank you! Your message has been sent to hello@devgadratna.in.";
+      e.target.reset();
+      count.textContent = "(0/180)";
+    });
+  </script>
+</body>
+</html>

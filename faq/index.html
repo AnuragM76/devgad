@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Frequently Asked Questions | Devgad Ratna Orchards</title>
+  <meta name="description" content="Answers to common questions about ordering Devgad Alphonso mangoes, ripening, delivery timelines, refunds, and storage.">
+  <link rel="stylesheet" href="/assets/css/styles.css">
+</head>
+<body>
+  <div id="site-header"></div>
+  <main id="main-content" class="section">
+    <div class="container">
+      <h1 class="section-title">Frequently Asked Questions</h1>
+      <p class="section-sub">Everything you need to know about our GI-tagged Devgad Alphonso mangoes.</p>
+
+      <div id="faq-list" style="margin:2rem 0;"></div>
+
+      <div class="card section-soft" style="text-align:center;padding:2rem;">
+        <h2>Still have questions?</h2>
+        <p style="color:var(--muted);">Our team in Navi Mumbai &amp; Devgad is happy to help.</p>
+        <div><a href="/contact/" class="btn btn-primary">Contact Us</a></div>
+      </div>
+    </div>
+  </main>
+  <div id="site-footer"></div>
+  <script src="/assets/js/data.js"></script>
+  <script src="/assets/js/main.js"></script>
+  <script>
+    const faqs = [
+      ["What pack sizes are available?", "We offer 1 Dozen (12 mangoes) and 2 Dozen (24 mangoes) boxes for King and Premium grades, plus a 6-mango Royal Gift Box."],
+      ["How can I place an order?", "You can order directly on our website, call us at +91 98204 51234, or message us on WhatsApp."],
+      ["How long does delivery take?", "Mumbai, Pune, Thane, and Navi Mumbai take 1–2 business days. Bengaluru, Hyderabad, Ahmedabad, Surat, and Goa take 2–3 business days. Rest of India takes 3–5 business days."],
+      ["Can I cancel my order?", "Orders can be cancelled within 4 hours of placement or before dispatch. Once dispatched, perishable orders cannot be cancelled."],
+      ["Do you accept returns?", "Because fresh mangoes are perishable, we do not accept physical returns. Instead, we offer replacements or refunds for transit-damaged fruit."],
+      ["How do refunds work?", "If more than 20% of your box arrives damaged, share photos within 24 hours of delivery. Approved refunds are credited to your original payment method within 5–7 business days."],
+      ["Do you ship internationally?", "Currently we ship across India only. For bulk export inquiries (APEDA), please contact us via email."],
+      ["Do you offer wholesale or reselling?", "Yes, we supply corporate gifting and select retail partners. Reach out on our Contact page for bulk pricing."],
+      ["Are your mangoes certified?", "Yes, we are GI Tag Registered for Devgad Alphonso, FSSAI licensed (11524012000489), and APEDA registered."],
+      ["How should I store the mangoes?", "Keep them in the hay-lined box at room temperature until soft. Refrigerate only after they are fully ripe."],
+      ["How long do they take to ripen?", "Boxes arrive semi-ripe and typically take 2–4 days at room temperature to reach peak sweetness."],
+      ["How do I identify genuine Devgad Alphonso?", "Look for a rich floral aroma near the stem, thin golden-saffron skin with subtle wrinkles when ripe, and deep saffron-orange fiberless pulp."],
+      ["Why do mango prices vary during the season?", "Early-season (March–April) harvests have lower yields and higher orchard costs, while peak-season (May) brings abundant supply and lower prices."]
+    ];
+    document.getElementById("faq-list").innerHTML = faqs.map(([q, a], i) => `
+      <div class="accordion-item ${i === 0 ? "open" : ""}">
+        <button type="button" class="accordion-btn" aria-expanded="${i === 0}">${q} <span>+</span></button>
+        <div class="accordion-panel">${a}</div>
+      </div>
+    `).join("");
+  </script>
+</body>
+</html>
